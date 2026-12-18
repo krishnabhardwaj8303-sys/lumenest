@@ -1,0 +1,47 @@
+{
+  "bg_window": {
+    "enabled": false,
+    "max": 1000000000.0,
+    "min": 0.0
+  },
+  "channel": 3,
+  "content_hash": "34e154ad7b3165c8",
+  "created_utc": "",
+  "data_source": "SIMULATED",
+  "lamp_type": "SIMULATOR bench model",
+  "poly": [
+    0.0,
+    1.0
+  ],
+  "profile_id": "sim_compensation_demo",
+  "profile_version": "1.0.0",
+  "reference": {
+    "calibrated_against_reference": false,
+    "calibration_date": "",
+    "heldout_max_abs_pct_error": null,
+    "heldout_mean_abs_pct_error": null,
+    "instrument": "",
+    "model": "",
+    "n_heldout": 0,
+    "n_train": 0,
+    "notes": "SIMULATOR ONLY. Temperature (-0.3 %/C) and tilt (~cos) models match the simulator's own physics; they are NOT validated on hardware. Relative units only.",
+    "serial": "",
+    "traceability": "",
+    "units": "uW/cm2/nm"
+  },
+  "revision": 1,
+  "schema_version": 1,
+  "sensor_atime": 219,
+  "sensor_gain_x": 1,
+  "supersedes": null,
+  "temperature": {
+    "coeff_per_c": -0.003,
+    "ref_c": 25.0,
+    "validated": true
+  },
+  "tilt": {
+    "c1": 0.0,
+    "c2": -0.000152,
+    "validated": true
+  }
+}

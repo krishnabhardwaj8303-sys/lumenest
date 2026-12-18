@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumenest - phototherapy irradiance monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#4fb3ff" stroke-width="2.5"/><path d="M24 9c-6 7-9 11-9 16a9 9 0 0 0 18 0c0-5-3-9-9-16z" fill="#4fb3ff"/><circle cx="24" cy="26" r="4" fill="#0b1626"/></svg>
+    <div><div class="brand-name">LUMENEST</div><div class="brand-sub">Phototherapy irradiance monitor &middot; bench study</div></div>
+  </div>
+  <div class="top-right">
+    <span id="source-badge" class="badge badge-sim" data-testid="source-badge">SIMULATED DATA</span>
+    <span id="conn" class="conn conn-wait" data-testid="conn">connecting&hellip;</span>
+    <span id="clock" class="clock" title="Simulated instrument time / wall clock">--:--</span>
+  </div>
+</header>
+<div id="sim-banner" class="banner banner-sim" data-testid="sim-banner" hidden>SIMULATED DATA &mdash; every number on this page is produced by the PC simulator. Nothing here is a measurement. Bench study, not a medical device.</div>
+<div id="error-banner" class="banner banner-err" data-testid="error-banner" hidden></div>
+<div id="warn-banner" class="banner banner-warn" hidden></div>
+
+<nav class="tabs" data-testid="tabs" role="tablist">
+  <button class="tab active" data-view="live" data-testid="tab-live" role="tab">Live</button>
+  <button class="tab" data-view="analysis" data-testid="tab-analysis" role="tab">Analysis (E1&ndash;E3)</button>
+  <button class="tab" data-view="calibration" data-testid="tab-calibration" role="tab">Calibration</button>
+  <button class="tab" data-view="reliability" data-testid="tab-reliability" role="tab">Reliability</button>
+  <button class="tab" data-view="hardware" data-testid="tab-hardware" role="tab">Hardware</button>
+  <button class="tab" data-view="system" data-testid="tab-system" role="tab">System</button>
+</nav>
+
+<main class="grid view" id="view-live">
+  <section class="card status-card" id="status-card" data-state="INITIALIZING">
+    <div class="status-main">
+      <div class="label">System status</div>
+      <div id="alert-state" class="status-state" data-testid="alert-state">--</div>
+      <div id="alert-msg" class="status-msg" data-testid="alert-msg"></div>
+      <div id="low-progress" class="progress" hidden><div id="low-bar"></div><span id="low-text"></span></div>
+    </div>
+    <div class="status-actions">
+      <button id="btn-ack" class="btn btn-warn" data-testid="btn-ack" disabled>Acknowledge alert</button>
+      <div class="buzzer"><span id="buzzer-dot" class="dot"></span><span id="buzzer-text">buzzer off</span></div>
+    </div>
+  </section>
+
+  <section class="card kpi" data-testid="kpi-value-card">
+    <div class="label">Live response <span id="kpi-valid" class="pill" data-testid="kpi-validity">--</span></div>
+    <div class="kpi-num"><span id="kpi-value" data-testid="kpi-value">--</span><span id="kpi-unit" class="unit"></span></div>
+    <div id="kpi-sub" class="sub"></div>
+  </section>
+  <section class="card kpi" data-testid="kpi-dose-card">
+    <div class="label" id="dose-label">Relative dose index</div>
+    <div class="kpi-num"><span id="kpi-dose" data-testid="kpi-dose">--</span><span id="kpi-dose-unit" class="unit"></span></div>
+    <div id="kpi-dose-sub" class="sub"></div>
+  </section>
+  <section class="card kpi">
+    <div class="label">Session</div>
+    <div class="kpi-num"><span id="kpi-duration" data-testid="kpi-duration">00:00:00</span></div>
+    <div id="kpi-session-sub" class="sub" data-testid="kpi-session-state">IDLE</div>
+  </section>
+  <section class="card kpi">
+    <div class="label">Head tilt</div>
+    <div class="kpi-num"><span id="kpi-tilt" data-testid="kpi-tilt">--</span><span class="unit">&deg;</span></div>
+    <div id="kpi-tilt-sub" class="sub"></div>
+  </section>
+  <section class="card kpi k4">
+    <div class="label">Temperature</div>
+    <div class="kpi-num"><span id="kpi-temp" data-testid="kpi-temp">--</span><span class="unit">&deg;C</span></div>
+    <div id="kpi-temp-sub" class="sub"></div>
+  </section>
+  <section class="card kpi k8">
+    <div class="label">Calibration profile</div>
+    <div class="kpi-profile" id="kpi-profile" data-testid="kpi-profile">--</div>
+    <div id="kpi-profile-sub" class="sub"></div>
+  </section>
+
+  <section class="card wide chart-card">
+    <div class="card-head"><h2>Response vs time</h2>
+      <label class="inline">window <select id="chart-window" data-testid="chart-window"><option value="60">1 min</option><option value="300" selected>5 min</option><option value="900">15 min</option><option value="0">all</option></select></label>
+    </div>
+    <canvas id="chart" data-testid="chart" role="img" aria-label="Response versus time"></canvas>
+    <div class="legend"><span><i class="lg lg-line"></i>valid response</span><span><i class="lg lg-thr"></i>low threshold</span><span><i class="lg lg-bad"></i>invalid / no value</span><span><i class="lg lg-band"></i>alert active</span><span id="chart-info" data-testid="chart-info"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Sensors</h2>
+    <table class="kv" data-testid="sensor-table">
+      <tr><th>APDS9960 light</th><td><span id="s-light" class="pill" data-testid="s-light">--</span></td></tr>
+      <tr><th>MPU6050 tilt</th><td><span id="s-imu" class="pill" data-testid="s-imu">--</span></td></tr>
+      <tr><th>SI7021 temperature</th><td><span id="s-temp" class="pill" data-testid="s-temp">--</span></td></tr>
+      <tr><th>Sample validity</th><td><span id="s-validity" class="pill" data-testid="s-validity">--</span> <span id="s-reasons" class="sub"></span></td></tr>
+      <tr><th>Raw counts (C/R/G/B)</th><td id="s-counts" class="mono">--</td></tr>
+      <tr><th>Tilt compensation</th><td id="c-tilt" class="mono" data-testid="c-tilt">--</td></tr>
+      <tr><th>Temp. compensation</th><td id="c-temp" class="mono" data-testid="c-temp">--</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Instrument display <span class="sub">(OLED simulator)</span></h2>
+    <pre id="oled" class="oled" data-testid="oled">--</pre>
+  </section>
+
+  <section class="card wide">
+    <div class="card-head"><h2>Alerts</h2><span class="sub">decided by the Phase-3 alert engine; this page only displays them</span></div>
+    <div class="table-wrap"><table class="grid-table" data-testid="alert-table">
+      <thead><tr><th>Sim time</th><th>Wall time (UTC)</th><th>Event</th><th>From</th><th>To</th></tr></thead>
+      <tbody id="alert-rows"><tr><td colspan="5" class="sub">no alert events yet</td></tr></tbody></table></div>
+  </section>
+
+  <section class="card half">
+    <h2>Session &amp; data</h2>
+    <div class="btn-row">
+      <button id="btn-start" class="btn btn-go" data-testid="btn-start">Start</button>
+      <button id="btn-stop" class="btn" data-testid="btn-stop">Stop</button>
+      <button id="btn-reset" class="btn btn-danger" data-testid="btn-reset">Reset</button>
+      <a id="btn-export" class="btn" data-testid="btn-export" href="/api/export.csv" download>Export CSV</a>
+    </div>
+    <div id="session-msg" class="sub" data-testid="session-msg">Start a session to integrate dose and log data.</div>
+    <div class="table-wrap"><table class="grid-table" data-testid="session-table">
+      <thead><tr><th>#</th><th>Started (UTC)</th><th>Dur.</th><th>Samples</th><th>Dose</th><th>Status</th><th></th></tr></thead>
+      <tbody id="session-rows"><tr><td colspan="7" class="sub">no sessions yet</td></tr></tbody></table></div>
+  </section>
+
+  <section class="card half">
+    <h2>Settings</h2>
+    <form id="settings-form" data-testid="settings-form" autocomplete="off">
+      <label>Sampling interval (ms)<input type="number" name="sampling_interval_ms" min="250" max="10000" step="50"></label>
+      <label>Low threshold <span id="thr-unit" class="sub"></span><input type="number" name="low_threshold" min="0" step="any"></label>
+      <label>Low-alert duration (s)<input type="number" name="low_duration_s" min="1" max="3600" step="1"></label>
+      <label>Tilt limit (&deg;)<input type="number" name="tilt_limit_deg" min="1" max="89" step="0.5"></label>
+      <label>Tilt hysteresis (&deg;)<input type="number" name="tilt_hysteresis_deg" min="0" max="30" step="0.5"></label>
+      <label>Calibration profile<select name="profile_id" id="profile-select"></select></label>
+      <label class="check"><input type="checkbox" name="temp_comp"> Temperature compensation</label>
+      <label class="check"><input type="checkbox" name="tilt_comp"> Tilt compensation</label>
+      <label class="check"><input type="checkbox" name="imu_required"> Tilt sensor required</label>
+      <div class="btn-row"><button type="submit" class="btn btn-go" data-testid="btn-apply">Apply &amp; save</button><button type="button" id="btn-revert" class="btn">Revert</button></div>
+      <div id="settings-msg" class="form-msg" data-testid="settings-msg" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card full sim-card" id="sim-card" data-testid="sim-card" hidden>
+    <div class="card-head"><h2>Simulator controls</h2><span class="badge badge-sim">SIMULATED</span></div>
+    <div class="sim-grid" id="sim-grid"></div>
+    <div class="scn-row"><span class="label">Scenarios</span><span id="scn-buttons"></span><span id="scn-active" class="sub" data-testid="scn-active"></span></div>
+  </section>
+</main>
+<main class="grid view" id="view-analysis" data-testid="view-analysis" hidden></main>
+<main class="grid view" id="view-calibration" data-testid="view-calibration" hidden></main>
+<main class="grid view" id="view-reliability" data-testid="view-reliability" hidden></main>
+<main class="grid view" id="view-hardware" data-testid="view-hardware" hidden></main>
+<main class="grid view" id="view-system" data-testid="view-system" hidden></main>
+<footer class="foot">Lumenest &middot; Team Varishtha &middot; IEEE MYOSA 7.0 &middot; bench engineering study &mdash; not a medical device; never controls phototherapy equipment.</footer>
+<script src="app.js"></script>
+<script src="tabs.js"></script>
+<script src="view_analysis.js"></script>
+<script src="view_calibration.js"></script>
+<script src="view_reliability.js"></script>
+<script src="view_hardware.js"></script>
+<script src="view_system.js"></script>
+</body>
+</html>

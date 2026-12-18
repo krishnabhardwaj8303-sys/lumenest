@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+*.exe
+*.o
+firmware/tests/conformance_runner
+firmware/tests/test_core
+config/app_settings.json
+data/simulated/sim_*.csv
+data/simulated/sim_sessions_index.json
+data/real/real_*.csv
+data/real/real_sessions_index.json
+ui_tests/node_modules/
+ui_tests/package-lock.json

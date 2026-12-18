@@ -1,0 +1,2 @@
+device sketch compile-check (host stubs, syntax/type only) serial-only: OK
+device sketch compile-check (host stubs, syntax/type only) -DLUMENEST_WIFI: OK

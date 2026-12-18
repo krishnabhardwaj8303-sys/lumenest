@@ -1,0 +1,41 @@
+TESTS = ["tests/hardware/test_protocol.py", "tests/hardware/test_firmware_protocol.py", "tests/hardware/test_transport.py", "tests/hardware/test_emulator.py", "tests/hardware/test_bridge.py"]
+H = "core_python/lumenest_hw/"
+PR, BR, TR, CF, EM = H + "protocol.py", H + "bridge.py", H + "transport.py", H + "config.py", H + "emulator.py"
+SV = "core_python/lumenest_app/service.py"
+CPP = "firmware_device/lumenest_stream/lumenest_proto.h"
+MUTATIONS = [
+ ("protocol: CRC not compared", PR, "if got != crc32_hex(body):", "if False:"),
+ ("protocol: NaN constant accepted", PR, "raise ProtocolError(\"non_finite\", name)", "return 0.0"),
+ ("protocol: bool accepted as number", PR, "return isinstance(v, (int, float)) and not isinstance(v, bool)", "return isinstance(v, (int, float))"),
+ ("protocol: max line not enforced", PR, "if len(line) > max_len:", "if False:"),
+ ("protocol: protocol version ignored", PR, "if obj.get(\"proto\") != PROTO_VERSION:", "if False:"),
+ ("protocol: sensor status not validated", PR, "if s not in STATUS_NAMES:", "if False:"),
+ ("protocol: frame without sensors accepted", PR, "if present == 0:", "if False:"),
+ ("protocol: gain range dropped", PR, "f.light[\"gain_x\"] = _int(L, \"gain\", \"light\", 1, 64)", "f.light[\"gain_x\"] = int(L.get(\"gain\", 1))"),
+ ("bridge: wrong-source hello accepted", BR, "if f.src != expect:\n                return self._refuse(", "if False:\n                return self._refuse("),
+ ("bridge: wrong-source frames accepted", BR, "if f.src != expect:\n            self.bad_source_run += 1", "if False:\n            self.bad_source_run += 1"),
+ ("bridge: replay not rejected", BR, "                self._reject(\"seq_replay\", line); return \"rejected:seq_replay\"", "                pass"),
+ ("bridge: reboot accepts any restart", BR, "restart = f.seq == 0 or self.expect_restart", "restart = True"),
+ ("bridge: feed not expired on watchdog ticks", BR, "        if not fresh:\n            self.svc.feed.expire()", "        if False:\n            self.svc.feed.expire()"),
+ ("bridge: stall never detected", BR, "elif self.state == STREAMING and self.last_frame_t is not None and now - self.last_frame_t > cfg.stall_timeout_s:", "elif False:"),
+ ("bridge: backoff not exponential", BR, "cfg.reconnect_initial_s * (2 ** min(self.attempts, 16))", "cfg.reconnect_initial_s"),
+ ("bridge: backoff cap dropped", BR, "delay = min(cfg.reconnect_max_s, cfg.reconnect_initial_s", "delay = (cfg.reconnect_initial_s"),
+ ("bridge: handshake timeout dropped", BR, "if self.state == HANDSHAKE and now > self.handshake_deadline:", "if False:"),
+ ("bridge: decimation dropped", BR, "if self.last_tick_t is not None and now - self.last_tick_t < 0.5 * iv:", "if False:"),
+ ("bridge: frames before hello accepted", BR, "if self.state != STREAMING:\n            with self.lock: self.counters[\"pre_handshake\"] += 1", "if False:\n            with self.lock: self.counters[\"pre_handshake\"] += 1"),
+ ("bridge: emulator allowed on REAL backend", BR, "if self.svc.source != DataSource.SIMULATED:\n                raise TransportError", "if False:\n                raise TransportError"),
+ ("bridge: refused state auto-retried", BR, "self._close_transport(); self.state = REFUSED; self.enabled = False;", "self._close_transport(); self.state = REFUSED;"),
+ ("bridge: manual disconnect keeps reconnecting", BR, "        self.enabled = False\n        self._close_transport(\"disconnect requested\")", "        self._close_transport(\"disconnect requested\")"),
+ ("bridge: engine time may repeat", BR, "if ms <= self.last_engine_ms:\n            ms = self.last_engine_ms + 1", "if False:\n            ms = self.last_engine_ms + 1"),
+ ("bridge: sample text not sanitised", BR, "return \"\".join(c if 32 <= ord(c) < 127 else \"?\" for c in s[:n])", "return s[:n]"),
+ ("bridge: frame gaps not counted", BR, "self.counters[\"frames_lost\"] += f.seq - self.last_seq - 1", "pass"),
+ ("service: ingest allowed in device mode", SV, "if self.sensor_mode == \"device\":\n            raise ServiceError(\"ingest_disabled\"", "if False:\n            raise ServiceError(\"ingest_disabled\""),
+ ("config: serial port not validated", CF, "if t == \"serial\" and not PORT_RE.match(str(base[\"serial_port\"])):", "if False:"),
+ ("config: bool accepted as number", CF, "if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v:", "if not isinstance(v, (int, float)) or v != v:"),
+ ("transport: overlong line kept", TR, "if len(self.buf) > self.max_len:", "if False:"),
+ ("emulator: corruption leaves valid CRC", EM, "line = line[:i] + (\"9\" if line[i] != \"9\" else \"8\") + line[i + 1:]", "pass"),
+ ("C++: CRC init wrong", CPP, "uint32_t c = 0xFFFFFFFFu;", "uint32_t c = 0u;"),
+ ("C++: NaN not guarded (light)", CPP, "if (ls == SS_OK && !(finite3(L.clear, L.red, L.green) && isfinite(L.blue) && isfinite(L.ambient_clear))) ls = SS_BUS_ERROR;", ""),
+ ("C++: config range unchecked", CPP, "if (e2 == p + 14 || v < 250 || v > 10000)", "if (e2 == p + 14)"),
+ ("C++: command CRC unchecked", CPP, "if (*end != 0 || (uint32_t)got != crc32(line, i))", "if (*end != 0)"),
+]

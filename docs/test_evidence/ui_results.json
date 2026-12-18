@@ -1,0 +1,87 @@
+{
+ "total": 16,
+ "passed": 16,
+ "failed": 0,
+ "results": [
+  {
+   "name": "UI-01 page loads with Lumenest branding and no JavaScript errors",
+   "status": "PASS",
+   "ms": 33
+  },
+  {
+   "name": "UI-02 simulated data is clearly marked (badge + banner + OLED + simulator panel)",
+   "status": "PASS",
+   "ms": 16
+  },
+  {
+   "name": "UI-03 live readings update every second (sim clock + value change)",
+   "status": "PASS",
+   "ms": 2319
+  },
+  {
+   "name": "UI-04 graph draws and keeps growing",
+   "status": "PASS",
+   "ms": 3061
+  },
+  {
+   "name": "UI-05 REPOSITION alert from simulated tilt; acknowledge works; history shows it",
+   "status": "PASS",
+   "ms": 4065
+  },
+  {
+   "name": "UI-06 SATURATED alert when the ND window is removed",
+   "status": "PASS",
+   "ms": 2300
+  },
+  {
+   "name": "UI-07 SENSOR_FAULT on disconnected light sensor and recovery",
+   "status": "PASS",
+   "ms": 2397
+  },
+  {
+   "name": "UI-08 INVALID alert from ambient-light contamination; dose pauses",
+   "status": "PASS",
+   "ms": 5916
+  },
+  {
+   "name": "UI-09 LOW_IRRADIANCE after the configured duration (settings form + LED slider)",
+   "status": "PASS",
+   "ms": 3298
+  },
+  {
+   "name": "UI-10 session start / stop / reset, export and history table",
+   "status": "PASS",
+   "ms": 3687
+  },
+  {
+   "name": "UI-11 settings validation errors are shown and settings persist across reload",
+   "status": "PASS",
+   "ms": 2275
+  },
+  {
+   "name": "UI-12 compensation switches and profile selection are reflected",
+   "status": "PASS",
+   "ms": 1142
+  },
+  {
+   "name": "UI-13 scenario buttons drive the simulator (low_light scenario ends in LOW_IRRADIANCE)",
+   "status": "PASS",
+   "ms": 4438
+  },
+  {
+   "name": "UI-14 full-page screenshot incl. simulator panel + narrow (mobile) layout renders without overflow",
+   "status": "PASS",
+   "ms": 5037
+  },
+  {
+   "name": "UI-15 connection-lost banner appears when the backend stops, and clears when it returns",
+   "status": "PASS",
+   "ms": 2382
+  },
+  {
+   "name": "UI-16 no JavaScript errors occurred during the whole run",
+   "status": "PASS",
+   "ms": 0
+  }
+ ]
+}

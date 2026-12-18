@@ -1,0 +1,8 @@
+{
+  "name": "lumenest-ui-tests",
+  "private": true,
+  "type": "module",
+  "description": "Real-browser tests + screenshots for the Lumenest dashboard",
+  "scripts": { "test": "node run_ui_tests.mjs" },
+  "dependencies": { "puppeteer-core": "^24.0.0", "@sparticuz/chromium": "^138.0.0" }
+}

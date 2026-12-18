@@ -1,0 +1,10 @@
+detected : selfcheck: isolation self-test always passes
+detected : selfcheck: frozen-core hash not compared
+detected : selfcheck: missing frozen file not detected
+detected : selfcheck: status aggregation ignores FAIL
+detected : selfcheck: warnings never reported
+detected : selfcheck: simulated flag not compared
+detected : selfcheck: profile count not checked
+detected : info: wrong source reported
+detected : system: unknown endpoint answers 200
+mutations=9 detected=9 missed_or_invalid=0

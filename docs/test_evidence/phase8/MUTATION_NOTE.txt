@@ -1,0 +1,4 @@
+Mutation suites (P3 C++, P4 app, P5, P6, P7, P8) were run in fresh-unzip run 1 of the package.
+Between run 1 and the final package only dashboard/frontend/style.css and view_system.js changed (a table-clipping / layout fix), plus screenshots and docs.
+No Python, C++ or firmware file differs, so the mutation results apply unchanged. pytest (614), UI (27/27), C++ conformance/unit, app smoke tests and self-check
+were all RE-RUN in fresh-unzip run 2 on the final package contents (files pytest_all.txt, ui_tests_output.txt, cpp_phase3.txt, app_smoke_*.txt, selfcheck.txt).

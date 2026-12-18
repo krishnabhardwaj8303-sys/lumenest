@@ -1,0 +1,24 @@
+  detected : ingest: accept any source
+  detected : REAL allowed with internal simulator
+  detected : duration counts while stopped
+  detected : ack never returns 409
+  detected : history since uses >=
+  detected : tilt limit setting not applied
+  detected : low duration setting not applied
+  detected : comp switches not applied
+  detected : settings never persisted
+  detected : disconnect flags persisted
+  detected : invalid sample still logged with value
+  detected : state reports wrong source
+  detected : alert log mislabels acknowledgements
+  detected : stale index records of other source
+  detected : interrupted sessions reported completed
+  detected : hysteresis rule dropped
+  detected : settings range check dropped
+  detected : path traversal check dropped
+  detected : body size limit dropped
+  detected : simulator: distance law wrong
+  detected : simulator: disconnect ignored
+  detected : simulator: ND window ignored
+  detected : simulator: warm-up never heats
+detected=23 missed=0

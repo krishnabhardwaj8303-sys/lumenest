@@ -1,0 +1,3 @@
+Lumenest C++ core unit tests
+  sizeof (bytes): Engine=864 AlertMachine=360 DoseIntegrator=96 CalibrationProfile=200 CalibrationStore=808 SensorHub=240 DisplayLines=176 EngineOutput=128
+PASSED: 24088 checks, 0 failed

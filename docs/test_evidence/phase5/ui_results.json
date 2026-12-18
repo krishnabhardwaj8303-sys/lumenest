@@ -1,0 +1,102 @@
+{
+ "total": 19,
+ "passed": 19,
+ "failed": 0,
+ "results": [
+  {
+   "name": "UI-01 page loads with Lumenest branding and no JavaScript errors",
+   "status": "PASS",
+   "ms": 22
+  },
+  {
+   "name": "UI-02 simulated data is clearly marked (badge + banner + OLED + simulator panel)",
+   "status": "PASS",
+   "ms": 12
+  },
+  {
+   "name": "UI-03 live readings update every second (sim clock + value change)",
+   "status": "PASS",
+   "ms": 2921
+  },
+  {
+   "name": "UI-04 graph draws and keeps growing",
+   "status": "PASS",
+   "ms": 2608
+  },
+  {
+   "name": "UI-05 REPOSITION alert from simulated tilt; acknowledge works; history shows it",
+   "status": "PASS",
+   "ms": 3758
+  },
+  {
+   "name": "UI-06 SATURATED alert when the ND window is removed",
+   "status": "PASS",
+   "ms": 2356
+  },
+  {
+   "name": "UI-07 SENSOR_FAULT on disconnected light sensor and recovery",
+   "status": "PASS",
+   "ms": 1140
+  },
+  {
+   "name": "UI-08 INVALID alert from ambient-light contamination; dose pauses",
+   "status": "PASS",
+   "ms": 5318
+  },
+  {
+   "name": "UI-09 LOW_IRRADIANCE after the configured duration (settings form + LED slider)",
+   "status": "PASS",
+   "ms": 2751
+  },
+  {
+   "name": "UI-10 session start / stop / reset, export and history table",
+   "status": "PASS",
+   "ms": 4698
+  },
+  {
+   "name": "UI-11 settings validation errors are shown and settings persist across reload",
+   "status": "PASS",
+   "ms": 2267
+  },
+  {
+   "name": "UI-12 compensation switches and profile selection are reflected",
+   "status": "PASS",
+   "ms": 829
+  },
+  {
+   "name": "UI-13 scenario buttons drive the simulator (low_light scenario ends in LOW_IRRADIANCE)",
+   "status": "PASS",
+   "ms": 4428
+  },
+  {
+   "name": "UI-14 full-page screenshot incl. simulator panel + narrow (mobile) layout renders without overflow",
+   "status": "PASS",
+   "ms": 3622
+  },
+  {
+   "name": "UI-15 connection-lost banner appears when the backend stops, and clears when it returns",
+   "status": "PASS",
+   "ms": 2762
+  },
+  {
+   "name": "UI-17 Analysis tab: demo studies are SIMULATED-labelled, E1 runs and states its claim scope",
+   "status": "PASS",
+   "ms": 592
+  },
+  {
+   "name": "UI-18 Analysis tab: E2 decisions, E3 confusion matrix, exports download source-labelled CSV",
+   "status": "PASS",
+   "ms": 568
+  },
+  {
+   "name": "UI-19 Analysis tab: bad input shows an error; mobile layout has no horizontal overflow; Live tab still works",
+   "status": "PASS",
+   "ms": 944
+  },
+  {
+   "name": "UI-16 no JavaScript errors occurred during the whole run",
+   "status": "PASS",
+   "ms": 0
+  }
+ ]
+}

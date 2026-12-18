@@ -1,0 +1,18 @@
+PASS  UI-01 page loads with Lumenest branding and no JavaScript errors
+PASS  UI-02 simulated data is clearly marked (badge + banner + OLED + simulator panel)
+PASS  UI-03 live readings update every second (sim clock + value change)
+PASS  UI-04 graph draws and keeps growing
+PASS  UI-05 REPOSITION alert from simulated tilt; acknowledge works; history shows it
+PASS  UI-06 SATURATED alert when the ND window is removed
+PASS  UI-07 SENSOR_FAULT on disconnected light sensor and recovery
+PASS  UI-08 INVALID alert from ambient-light contamination; dose pauses
+PASS  UI-09 LOW_IRRADIANCE after the configured duration (settings form + LED slider)
+PASS  UI-10 session start / stop / reset, export and history table
+PASS  UI-11 settings validation errors are shown and settings persist across reload
+PASS  UI-12 compensation switches and profile selection are reflected
+PASS  UI-13 scenario buttons drive the simulator (low_light scenario ends in LOW_IRRADIANCE)
+PASS  UI-14 full-page screenshot incl. simulator panel + narrow (mobile) layout renders without overflow
+PASS  UI-15 connection-lost banner appears when the backend stops, and clears when it returns
+PASS  UI-16 no JavaScript errors occurred during the whole run
+
+UI tests: 16/16 passed

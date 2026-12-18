@@ -1,0 +1,35 @@
+detected : protocol: CRC not compared
+detected : protocol: NaN constant accepted
+detected : protocol: bool accepted as number
+detected : protocol: max line not enforced
+detected : protocol: protocol version ignored
+detected : protocol: sensor status not validated
+detected : protocol: frame without sensors accepted
+detected : protocol: gain range dropped
+detected : bridge: wrong-source hello accepted
+detected : bridge: wrong-source frames accepted
+detected : bridge: replay not rejected
+detected : bridge: reboot accepts any restart
+detected : bridge: feed not expired on watchdog ticks
+detected : bridge: stall never detected
+detected : bridge: backoff not exponential
+detected : bridge: backoff cap dropped
+detected : bridge: handshake timeout dropped
+detected : bridge: decimation dropped
+detected : bridge: frames before hello accepted
+detected : bridge: emulator allowed on REAL backend
+detected : bridge: refused state auto-retried
+detected : bridge: manual disconnect keeps reconnecting
+detected : bridge: engine time may repeat
+detected : bridge: sample text not sanitised
+detected : bridge: frame gaps not counted
+detected : service: ingest allowed in device mode
+detected : config: serial port not validated
+detected : config: bool accepted as number
+detected : transport: overlong line kept
+detected : emulator: corruption leaves valid CRC
+detected : C++: CRC init wrong
+detected : C++: NaN not guarded (light)
+detected : C++: config range unchecked
+detected : C++: command CRC unchecked
+mutations=34 detected=34 missed_or_invalid=0

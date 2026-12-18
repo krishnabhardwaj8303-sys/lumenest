@@ -1,0 +1,34 @@
+detected : E1 target uses OR instead of AND
+detected : E1 mean target boundary exclusive
+detected : E1 15 % limit boundary exclusive
+detected : E1 invalid samples not rejected
+detected : E1 error measured on training levels
+detected : E1 SIMULATED may claim physical units
+detected : E1 reference metadata not required
+detected : E1 min-levels rule dropped
+detected : stats: stdev divides by n
+detected : stats: Wilson lower bound sign
+detected : E2 keep rule ignores repeatability
+detected : E2 evaluates on training conditions too
+detected : E2 SIMULATED can validate
+detected : E2 temperature reference offset dropped
+detected : E2 improvement sign flipped
+detected : E2 invalid samples not rejected
+detected : E3 guard band exclusive
+detected : E3 truth uses > not >=
+detected : E3 NO_DECISION counted as agreement
+detected : E3 blinding requirement dropped
+detected : E3 file hash not compared
+detected : E3 unblind-before-commit not detected
+detected : E3 min levels dropped
+detected : E3 any non-NORMAL treated as FAIL
+detected : E3 class-balance check dropped
+detected : synth may write REAL
+detected : meta source not checked
+detected : report load ignores source prefix
+detected : report envelope ignores source mismatch
+detected : list_reports ignores source
+detected : API demo allowed on REAL backend
+detected : API file name not validated
+detected : API run accepts wrong study kind
+mutations=33 detected=33 missed_or_invalid=0

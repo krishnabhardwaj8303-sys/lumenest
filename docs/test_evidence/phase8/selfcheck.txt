@@ -1,0 +1,8 @@
+PASS  data folder writable         data/simulated
+PASS  calibration profiles loaded  2 profile(s): sim_compensation_demo, uncalibrated_relative
+PASS  startup warnings             none
+PASS  extensions loaded            /analysis, /system, /calibration, /reliability, /hardware
+PASS  SIMULATED/REAL isolation     a SIMULATED file is refused as REAL data and accepted as SIMULATED
+PASS  Phase-3 core unchanged       75 files verified
+PASS  simulator banner consistent  source=SIMULATED simulated flag=True
+SELF-CHECK: PASS

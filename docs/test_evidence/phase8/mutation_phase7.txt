@@ -1,0 +1,47 @@
+detected : history: previous hash not checked
+detected : history: content hash not checked
+detected : history: sequence not checked
+detected : history: source not checked
+detected : capture: invalid validity accepted
+detected : capture: bad alert states accepted
+detected : capture: non-positive response accepted
+detected : capture: noise limit not applied
+detected : capture: drift significance dropped
+detected : capture: drift limit dropped
+detected : capture: valid fraction not applied
+detected : capture: temperature range not applied
+detected : capture: min samples not applied
+detected : ambient: conformance expectation off by one
+detected : ambient: sensitivity counts wrong
+detected : workflow: minimum level count dropped
+detected : workflow: failed levels included in the fit
+detected : workflow: version not bumped
+detected : workflow: supersedes not recorded
+detected : workflow: compensation models not inherited
+detected : workflow: REAL reference metadata ignored
+detected : workflow: accept without candidate state
+detected : workflow: foreign-source profile accepted
+mutations=23 detected=23 missed_or_invalid=0
+detected : workflow: import ignores source
+detected : workflow: concurrent capture allowed
+detected : workflow: duplicate level allowed
+detected : workflow: reference range unchecked
+detected : workflow: capture not stopped at target
+detected : service: foreign-source profile loaded from disk
+detected : quality: dose decrease not detected
+detected : quality: dose growth on invalid not detected
+detected : quality: stuck-sensor limit changed
+detected : quality: gap detection factor
+detected : quality: source not compared
+detected : quality: non-monotonic time passes
+detected : stability: drift significance dropped
+detected : stability: allan divisor wrong
+detected : stability: warm-up band ignored
+detected : stability: min valid samples dropped
+detected : faults: dose pause not checked
+detected : faults: recovery not required
+detected : faults: timing window not enforced
+detected : reliability api: simulator actions allowed on REAL
+detected : reliability api: file name not validated
+detected : calibration api: file name not validated
+mutations=22 detected=22 missed_or_invalid=0

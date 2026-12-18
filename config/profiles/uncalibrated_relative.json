@@ -1,0 +1,47 @@
+{
+  "bg_window": {
+    "enabled": false,
+    "max": 1000000000.0,
+    "min": 0.0
+  },
+  "channel": 3,
+  "content_hash": "66ad00381827b7a7",
+  "created_utc": "",
+  "data_source": "NONE",
+  "lamp_type": "any",
+  "poly": [
+    0.0,
+    1.0
+  ],
+  "profile_id": "uncalibrated_relative",
+  "profile_version": "1.0.0",
+  "reference": {
+    "calibrated_against_reference": false,
+    "calibration_date": "",
+    "heldout_max_abs_pct_error": null,
+    "heldout_mean_abs_pct_error": null,
+    "instrument": "",
+    "model": "",
+    "n_heldout": 0,
+    "n_train": 0,
+    "notes": "Relative response only. No reference calibration.",
+    "serial": "",
+    "traceability": "",
+    "units": "uW/cm2/nm"
+  },
+  "revision": 1,
+  "schema_version": 1,
+  "sensor_atime": 219,
+  "sensor_gain_x": 1,
+  "supersedes": null,
+  "temperature": {
+    "coeff_per_c": null,
+    "ref_c": 25.0,
+    "validated": false
+  },
+  "tilt": {
+    "c1": null,
+    "c2": 0.0,
+    "validated": false
+  }
+}

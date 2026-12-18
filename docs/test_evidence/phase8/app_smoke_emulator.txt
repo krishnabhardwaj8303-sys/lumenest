@@ -1,0 +1,22 @@
+PASS page / 
+PASS asset app.js 
+PASS asset tabs.js 
+PASS asset view_analysis.js 
+PASS asset view_calibration.js 
+PASS asset view_reliability.js 
+PASS asset view_hardware.js 
+PASS asset view_system.js 
+PASS asset style.css 
+PASS tab live 
+PASS tab analysis 
+PASS tab calibration 
+PASS tab reliability 
+PASS tab hardware 
+PASS tab system 
+PASS health mode=device-bridge source=SIMULATED
+PASS state live NORMAL
+PASS source labelled 
+PASS selfcheck PASS
+PASS hardware status bridge=True
+PASS emulator streaming frames=5
+SMOKE: 21 checks, 0 failed

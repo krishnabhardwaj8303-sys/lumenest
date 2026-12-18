@@ -1,0 +1,3 @@
+  detected : simulator: ND window ignored
+  detected : simulator: warm-up never heats
+detected=23 missed=0

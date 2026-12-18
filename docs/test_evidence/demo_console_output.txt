@@ -1,0 +1,133 @@
+t= 0s  state=INITIALIZING    buzzer=off  dose=0.00 a.u.*s
++---------------------+
+|LUMENEST INIT        |
+|REL 4.861 a.u.       |
+|DOSE 0.000 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|                     |
+|SESS RUN             |
+|SIMULATED uncalibrate|
++---------------------+
+
+t= 3s  state=NORMAL          buzzer=off  dose=14.58 a.u.*s
++---------------------+
+|LUMENEST NORMAL      |
+|REL 4.861 a.u.       |
+|DOSE 14.58 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|                     |
+|SESS RUN             |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=10s  state=REPOSITION      buzzer=ON   dose=43.75 a.u.*s
++---------------------+
+|LUMENEST REPOSITION  |
+|IRR ----             |
+|DOSE 43.75 a.u.*s    |
+|TILT 30.0 deg OUT    |
+|S L:OK I:TLT T:26.0C |
+|REPOSITION HEAD      |
+|SESS RUN ALARM       |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=20s  state=REPOSITION      buzzer=ON   dose=43.75 a.u.*s
++---------------------+
+|LUMENEST REPOSITION  |
+|REL 4.861 a.u.       |
+|DOSE 43.75 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|REPOSITION HEAD      |
+|SESS RUN ALARM       |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=22s  state=NORMAL          buzzer=off  dose=53.47 a.u.*s
++---------------------+
+|LUMENEST NORMAL      |
+|REL 4.861 a.u.       |
+|DOSE 53.47 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|                     |
+|SESS RUN             |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=30s  state=SATURATED       buzzer=ON   dose=87.50 a.u.*s
++---------------------+
+|LUMENEST SATURATED   |
+|IRR ----             |
+|DOSE 87.50 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:SAT I:OK T:26.0C |
+|SATURATED-ADD ND     |
+|SESS RUN ALARM       |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=36s  state=NORMAL          buzzer=off  dose=97.22 a.u.*s
++---------------------+
+|LUMENEST NORMAL      |
+|REL 4.861 a.u.       |
+|DOSE 97.22 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|                     |
+|SESS RUN             |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=40s  state=SENSOR_FAULT    buzzer=ON   dose=111.80 a.u.*s
++---------------------+
+|LUMENEST SENS FAULT  |
+|IRR ----             |
+|DOSE 111.8 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:FLT I:OK T:26.0C |
+|CHECK SENSORS        |
+|SESS RUN ALARM       |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=48s  state=NORMAL          buzzer=off  dose=121.52 a.u.*s
++---------------------+
+|LUMENEST NORMAL      |
+|REL 4.861 a.u.       |
+|DOSE 121.5 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|                     |
+|SESS RUN             |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=60s  state=NORMAL          buzzer=off  dose=133.92 a.u.*s
++---------------------+
+|LUMENEST NORMAL      |
+|REL 0.486 a.u.       |
+|DOSE 133.9 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|LOW TIMER 10/20s     |
+|SESS RUN             |
+|SIMULATED uncalibrate|
++---------------------+
+
+t=70s  state=LOW_IRRADIANCE  buzzer=ON   dose=138.78 a.u.*s
++---------------------+
+|LUMENEST LOW IRR     |
+|REL 0.486 a.u.       |
+|DOSE 138.8 a.u.*s    |
+|TILT 0.0 deg OK      |
+|S L:OK I:OK T:26.0C  |
+|BELOW LIMIT          |
+|SESS RUN ALARM       |
+|SIMULATED uncalibrate|
++---------------------+
+
+Events: [(3, 'NORMAL'), (10, 'REPOSITION'), (22, 'NORMAL'), (30, 'SATURATED'), (36, 'NORMAL'), (40, 'SENSOR_FAULT'), (48, 'NORMAL'), (70, 'LOW_IRRADIANCE')]

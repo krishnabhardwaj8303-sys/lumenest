@@ -1,0 +1,26 @@
+  detected : saturation default 0.98->0.90
+  detected : min clear ratio default 0.5->0.3
+  detected : ambient fraction default 0.2->0.3
+  detected : ATIME step 2.78->2.8
+  detected : tilt limit default 10->12
+  detected : tilt hysteresis exit < -> <=
+  detected : pitch sign flipped
+  detected : alert: swap SATURATED/INVALID priority
+  detected : alert: low duration 60 s -> 50 s
+  detected : alert: hysteresis 5% -> 0%
+  detected : alert: recover 2000 -> 1000 ms
+  detected : alert: ack does not re-arm on change
+  detected : dose: gap rule <= to <
+  detected : dose: integrate even if invalid
+  detected : dose: trapezoid -> rectangle
+  detected : dose: default max gap 5000->6000
+  detected : comp: ignore validated flag (temp)
+  detected : comp: tilt divide -> multiply
+  detected : calib: 15% physical limit -> 25%
+  detected : calib: physical allowed w/o REAL data
+  detected : display: LOW TIMER text
+  detected : display: buzzer LOW 200->300 ms
+  detected : monitor: disconnect after n+1
+  detected : engine: IMU fault not a sensor fault
+  detected : engine: dose uses non-gated sample
+detected=25 missed=0

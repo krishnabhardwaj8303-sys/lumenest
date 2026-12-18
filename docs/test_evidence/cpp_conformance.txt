@@ -1,0 +1,17 @@
+Lumenest C++ core vs Python golden vectors (real_t = double)
+validation                 rows=620   checks=1240    PASS
+tilt                       rows=534   checks=2670    PASS
+calibration                rows=240   checks=1200    PASS
+compensation               rows=480   checks=2400    PASS
+dose                       rows=643   checks=8359    PASS
+alerts                     rows=584   checks=3679    PASS
+display                    rows=400   checks=400     PASS
+buzzer                     rows=336   checks=336     PASS
+monitor                    rows=750   checks=2250    PASS
+defaults                   rows=27    checks=28      PASS
+engine_basic               rows=190   checks=4560    PASS
+engine_comp                rows=150   checks=3600    PASS
+engine_comp_noimu          rows=150   checks=3600    PASS
+engine_physical            rows=130   checks=3120    PASS
+engine_unvalidated         rows=60    checks=1440    PASS
+CONFORMANCE PASSED (0 mismatches)

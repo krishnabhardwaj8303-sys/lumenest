@@ -1,0 +1,6 @@
+# The application itself (core + simulator + dashboard backend + analysis + calibration) uses ONLY the Python standard library.
+# Needed to run the test-suite:
+pytest>=7
+# Only needed to talk to a real board over USB serial (the simulator and the emulator do not need it):
+pyserial>=3.5
+# Optional UI tests use Node.js (see ui_tests/package.json), not pip.
