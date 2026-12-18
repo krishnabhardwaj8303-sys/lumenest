@@ -243,7 +243,7 @@ Follow `docs/HARDWARE_INTEGRATION_CHECKLIST.md` before trusting any real reading
 Python 3.10 or newer. Node.js is needed only for the browser UI tests.
 
 ```bash
-git clone https://github.com/<your-username>/lumenest.git
+git clone https://github.com/krishnabhardwaj8303-sys/lumenest.git
 cd lumenest
 python -m venv .venv
 source .venv/bin/activate
