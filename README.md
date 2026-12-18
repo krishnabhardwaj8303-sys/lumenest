@@ -4,9 +4,9 @@
 Team Varishtha, Guru Ghasidas Vishwavidyalaya, Bilaspur | IEEE MYOSA 7.0 (IEEE APSCON 2027) | software release 1.0.0
 
 > **Bench study only. Not a medical device.** Lumenest never controls phototherapy equipment, and no infants or patients are involved.
-> **Honesty note:** every number produced by this repository so far comes from a *simulator or an emulated ESP32*. Real-hardware results are reported separately in [BLOG.md, section 9](BLOG.md#9-results-on-real-hardware) and only after they are measured.
+> **Honesty note:** every number produced by this repository so far comes from a *simulator or an emulated ESP32*. Real-hardware results are reported separately in [the blog, "Evaluation plan and results status"](Lumenest/lumenest-phototherapy-monitor.md) and only after they are measured.
 
-![Lumenest live dashboard](assets/screenshots/01_dashboard_normal.png)
+![Lumenest live dashboard](Lumenest/lumenest-dashboard-normal.png)
 
 ## The problem in one paragraph
 Phototherapy treats newborn jaundice only if enough blue light reaches the baby. Audits found that only 31% of 58 Indian units and 6% of 63 Nigerian units delivered acceptable irradiance; lamps age and the geometry changes with no visible warning, while radiometers are costly and used for spot checks only. Lumenest asks a practical question: *how far can careful optics, lamp-specific calibration and the MYOSA tilt and temperature sensors take an APDS-9960 build towards a trustworthy pass/fail check?*
@@ -14,7 +14,7 @@ Phototherapy treats newborn jaundice only if enough blue light reaches the baby.
 ## Read in this order
 | Step | Document | What you get |
 |---|---|---|
-| 1 | [BLOG.md](BLOG.md) | The full project story: problem, design, software, tests, evaluation plan, results, limits |
+| 1 | [Lumenest/lumenest-phototherapy-monitor.md](Lumenest/lumenest-phototherapy-monitor.md) | The MYOSA project blog: overview, demo, features, usage, tech stack |
 | 2 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the engine, simulator, bridge and dashboard fit together |
 | 3 | [docs/TECHNICAL_README.md](docs/TECHNICAL_README.md) | Install, run, two-minute tour, folder layout |
 | 4 | [docs/HARDWARE_INTEGRATION_CHECKLIST.md](docs/HARDWARE_INTEGRATION_CHECKLIST.md) | Exactly what still needs the MYOSA board |
@@ -35,8 +35,7 @@ ESP32 motherboard, APDS9960 (primary light sensor), MPU6050 (tilt validity), SI7
 
 ## Repository map
 ```
-BLOG.md                 project blog (start here)
-assets/screenshots/     dashboard and alert screenshots (simulated data, labelled in every image)
+Lumenest/               MYOSA blog (.md), cover image, screenshots, demo video
 core_python/            reference engine, simulator, analysis, hardware bridge, calibration tools
 firmware/               C++ twin of the engine + driver code (verified on PC, not yet on a board)
 firmware_device/        ESP32 streaming sketch + wire protocol (compile-checked only)
